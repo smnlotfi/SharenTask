@@ -178,3 +178,67 @@ asterisk -rx "manager reload"
 
 ### Screen Shot
 ![alt text](screen1.png)
+
+
+
+
+# Setting up FastAPI for Asterisk Extension Monitoring
+
+## Configure Environment File
+
+Create a file named `.env` in your project folder and enter your Asterisk AMI connection details:
+
+```ini
+AMI_HOST=your_asterisk_server_ip
+AMI_PORT=5038
+AMI_USERNAME=your_ami_username
+AMI_PASSWORD=your_ami_password
+```
+## Launch FastAPI
+  Now you can run the FastAPI server:
+
+```bash
+uvicorn main:app --reload
+This command will start the server at http://127.0.0.1:8000.
+```
+
+```bash
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+### Open your browser
+### Access Swagger UI
+### FastAPI automatically creates a Swagger interface for your API. To access it:
+Go to the following address:
+```
+http://127.0.0.1:8000/docs
+```
+This interface provides a different, more documentation-focused view of your API.
+
+Using the API
+Get status of all extensions
+
+```
+GET 'http://127.0.0.1:8000/extensions'
+```
+### curl request :
+```curl
+curl -X 'GET' \
+  'http://127.0.0.1:8000/extensions' \
+  -H 'accept: application/json'
+```
+
+### Response:
+```json
+{
+  "extensions": [
+    {
+      "name": "1001",
+      "status": "OK"
+    },
+    {
+      "name": "1002",
+      "status": "UNREACHABLE"
+    }
+  ]
+}
+```
