@@ -26,6 +26,10 @@ A command-line tool for monitoring Asterisk SIP extension status in real-time.
 ```bash
 git clone https://github.com/smnlotfi/SharenTask.git
 cd SharenTask
+python 3 -m venv venv
+source venv/bin/activate  # On Windows use `venv\Scripts\activate`
+# If you don't have git, you can download the files manually from the repository
+
 ```
 
 2. **Install required packages**
